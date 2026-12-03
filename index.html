@@ -708,6 +708,8 @@ section { padding: 96px 2rem; }
 .hours-table td:last-child { text-align: right; color: var(--text); font-weight: 500; }
 .hours-table tr.today td { color: var(--gold) !important; }
 
+.map-embed { border:0.5px solid var(--border); border-radius:8px; overflow:hidden; height:340px; }
+.map-embed iframe { width:100%; height:100%; border:0; filter:grayscale(.4) invert(.9) hue-rotate(180deg) contrast(.9); }
 .map-placeholder {
   background: var(--dark3);
   border: 0.5px solid var(--border);
@@ -986,8 +988,8 @@ footer {
         <div class="pivo-name serif">Pilsner Urquell 12°</div>
         <div class="pivo-desc">Světlý plzeňský ležák čepovaný přímo z tanku. Nepasterizovaný, s plnou chmelovou hořkostí.</div>
         <div class="pivo-price">
-          <div class="price-tag">0,5 l <strong>56 Kč</strong></div>
-          <div class="price-tag">0,3 l <strong>45 Kč</strong></div>
+          <div class="price-tag">0,5 l <strong>61 Kč</strong></div>
+          <div class="price-tag">0,3 l <strong>50 Kč</strong></div>
         </div>
       </div>
 
@@ -996,8 +998,8 @@ footer {
         <div class="pivo-name serif">Radegast 10°</div>
         <div class="pivo-desc">Rázná desítka z tanku — lehčí, svěží, ideální na delší posezení.</div>
         <div class="pivo-price">
-          <div class="price-tag">0,5 l <strong>40 Kč</strong></div>
-          <div class="price-tag">0,3 l <strong>30 Kč</strong></div>
+          <div class="price-tag">0,5 l <strong>44 Kč</strong></div>
+          <div class="price-tag">0,3 l <strong>33 Kč</strong></div>
         </div>
       </div>
 
@@ -1006,8 +1008,8 @@ footer {
         <div class="pivo-name serif">Radegast 12° Ryze Hořká</div>
         <div class="pivo-desc">Plná dvanáctka s výraznou chmelovou hořkostí. Pro znalce.</div>
         <div class="pivo-price">
-          <div class="price-tag">0,5 l <strong>45 Kč</strong></div>
-          <div class="price-tag">0,3 l <strong>35 Kč</strong></div>
+          <div class="price-tag">0,5 l <strong>51 Kč</strong></div>
+          <div class="price-tag">0,3 l <strong>40 Kč</strong></div>
         </div>
       </div>
 
@@ -1016,8 +1018,8 @@ footer {
         <div class="pivo-name serif">Kozel 11°</div>
         <div class="pivo-desc">Výrazný ležák s jemnou sladovostí, ideálně vychlazený.</div>
         <div class="pivo-price">
-          <div class="price-tag">0,5 l <strong>42 Kč</strong></div>
-          <div class="price-tag">0,3 l <strong>30 Kč</strong></div>
+          <div class="price-tag">0,5 l <strong>47 Kč</strong></div>
+          <div class="price-tag">0,3 l <strong>37 Kč</strong></div>
         </div>
       </div>
 
@@ -1026,18 +1028,17 @@ footer {
         <div class="pivo-name serif">Kozel Černý 10°</div>
         <div class="pivo-desc">Tmavý ležák s karamelovou chutí a jemnou hořkostí. Klasika v tmavé.</div>
         <div class="pivo-price">
-          <div class="price-tag">0,5 l <strong>40 Kč</strong></div>
-          <div class="price-tag">0,3 l <strong>30 Kč</strong></div>
+          <div class="price-tag">0,5 l <strong>45 Kč</strong></div>
+          <div class="price-tag">0,3 l <strong>34 Kč</strong></div>
         </div>
       </div>
 
       <div class="pivo-card">
-        <div class="pivo-badge">Nealko</div>
-        <div class="pivo-name serif">Birell Pomelo &amp; Grep</div>
-        <div class="pivo-desc">Nealkoholické pivo s citrusovou svěžestí — pro řidiče i abstinenty.</div>
+        <div class="pivo-badge">Čepované</div>
+        <div class="pivo-name serif">Pivo řezané</div>
+        <div class="pivo-desc">Míchaná klasika ze světlého a tmavého. Jemně nasládlá a plná chuti.</div>
         <div class="pivo-price">
-          <div class="price-tag">0,5 l <strong>40 Kč</strong></div>
-          <div class="price-tag">0,3 l <strong>30 Kč</strong></div>
+          <div class="price-tag">0,5 l <strong>47 Kč</strong></div>
         </div>
       </div>
 
@@ -1137,16 +1138,15 @@ footer {
       <div id="piva-tab" class="menu-panel active">
         <table class="menu-table">
           <tr class="menu-category"><td colspan="4">Čepovaná piva</td></tr>
-          <tr><td>Pilsner Urquell 12° <em style="font-size:11px;color:var(--gold);margin-left:6px;">z tanku</em></td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>56 Kč</strong> / <strong>45 Kč</strong></td></tr>
-          <tr><td>Radegast 10° <em style="font-size:11px;color:var(--gold);margin-left:6px;">z tanku</em></td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>40 Kč</strong> / <strong>30 Kč</strong></td></tr>
-          <tr><td>Radegast 12° Ryze Hořká</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>45 Kč</strong> / <strong>35 Kč</strong></td></tr>
-          <tr><td>Kozel 11°</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>42 Kč</strong> / <strong>30 Kč</strong></td></tr>
-          <tr><td>Kozel černý 10°</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>40 Kč</strong> / <strong>30 Kč</strong></td></tr>
-          <tr><td>Pivo řezané</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>40 Kč</strong> / <strong>30 Kč</strong></td></tr>
-          <tr><td>Birell Pomelo &amp; Grep (čepované)</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>40 Kč</strong> / <strong>30 Kč</strong></td></tr>
+          <tr><td>Pilsner Urquell 12° <em style="font-size:11px;color:var(--gold);margin-left:6px;">z tanku</em></td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>61 Kč</strong> / <strong>50 Kč</strong></td></tr>
+          <tr><td>Radegast 10° <em style="font-size:11px;color:var(--gold);margin-left:6px;">z tanku</em></td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>44 Kč</strong> / <strong>33 Kč</strong></td></tr>
+          <tr><td>Radegast 12° Ryze Hořká</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>51 Kč</strong> / <strong>40 Kč</strong></td></tr>
+          <tr><td>Kozel 11°</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>47 Kč</strong> / <strong>37 Kč</strong></td></tr>
+          <tr><td>Kozel černý 10°</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>45 Kč</strong> / <strong>34 Kč</strong></td></tr>
+          <tr><td>Pivo řezané</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>47 Kč</strong></td></tr>
           <tr class="menu-category"><td colspan="4">Lahvová a plechová piva</td></tr>
-          <tr><td>Birell — láhev</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>35 Kč</strong></td></tr>
-          <tr><td>Radegast 12° — plech</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Birell — láhev</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>39 Kč</strong></td></tr>
+          <tr><td>Radegast 12° — plech</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>48 Kč</strong></td></tr>
         </table>
       </div>
 
@@ -1154,66 +1154,65 @@ footer {
       <div id="destilaty-tab" class="menu-panel">
         <table class="menu-table">
           <tr class="menu-category"><td colspan="4">Klasické destiláty</td></tr>
-          <tr><td>Borovička</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
-          <tr><td>Rum</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
-          <tr><td>Zelená</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
-          <tr><td>Hořká</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
-          <tr><td>Režná</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
-          <tr><td>Vodka pražská</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
-          <tr><td>Slivovice</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>55 Kč</strong> / <strong>25 Kč</strong></td></tr>
+          <tr><td>Borovička</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>37 Kč</strong> / <strong>20 Kč</strong></td></tr>
+          <tr><td>Rum</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>37 Kč</strong> / <strong>20 Kč</strong></td></tr>
+          <tr><td>Zelená</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>37 Kč</strong> / <strong>20 Kč</strong></td></tr>
+          <tr><td>Hořká</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>37 Kč</strong> / <strong>20 Kč</strong></td></tr>
+          <tr><td>Režná</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>37 Kč</strong> / <strong>20 Kč</strong></td></tr>
+          <tr><td>Vodka pražská</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>37 Kč</strong> / <strong>20 Kč</strong></td></tr>
+          <tr><td>Slivovice</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>59 Kč</strong> / <strong>30 Kč</strong></td></tr>
           <tr class="menu-category"><td colspan="4">Likéry a whisky</td></tr>
-          <tr><td>Jelzin — Fík, Kirsch</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>35 Kč</strong></td></tr>
-          <tr><td>Fernet — Originál, Citrus</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
-          <tr><td>Myslivec</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
-          <tr><td>Becherovka</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
-          <tr><td>Spišská borovička</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
-          <tr><td>Republica</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>45 Kč</strong></td></tr>
-          <tr><td>Finlandia</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>45 Kč</strong></td></tr>
-          <tr><td>Captain Morgan</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>45 Kč</strong></td></tr>
-          <tr><td>Jägermeister</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>45 Kč</strong></td></tr>
-          <tr><td>Beefeater</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>50 Kč</strong></td></tr>
-          <tr><td>Tatranský čaj</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>60 Kč</strong></td></tr>
-          <tr><td>Tullamore Dew</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>50 Kč</strong></td></tr>
-          <tr><td>Jack Daniel's — Original, Fire, Honey</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>70 Kč</strong></td></tr>
-          <tr><td>Jameson</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>55 Kč</strong></td></tr>
+          <tr><td>Jelzin — Fík, Kirsch</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>42 Kč</strong></td></tr>
+          <tr><td>Fernet — Originál, Citrus</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>49 Kč</strong></td></tr>
+          <tr><td>Myslivec</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>49 Kč</strong></td></tr>
+          <tr><td>Becherovka</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>49 Kč</strong></td></tr>
+          <tr><td>Spišská borovička</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>49 Kč</strong></td></tr>
+          <tr><td>Republica</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>52 Kč</strong></td></tr>
+          <tr><td>Finlandia</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>52 Kč</strong></td></tr>
+          <tr><td>Captain Morgan</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>54 Kč</strong></td></tr>
+          <tr><td>Jägermeister</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>55 Kč</strong></td></tr>
+          <tr><td>Beefeater</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>59 Kč</strong></td></tr>
+          <tr><td>Tatranský čaj</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>73 Kč</strong></td></tr>
+          <tr><td>Tullamore Dew</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>72 Kč</strong></td></tr>
+          <tr><td>Jack Daniel's — Original, Fire, Honey</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>75 Kč</strong></td></tr>
+          <tr><td>Jameson</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>75 Kč</strong></td></tr>
           <tr class="menu-category"><td colspan="4">Prémiové rumy</td></tr>
-          <tr><td>Diplomatico</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
-          <tr><td>Don Papa</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
-          <tr><td>A.H. Riise X.O. Reserva</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
-          <tr><td>Millonario 15y</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
-          <tr><td>El Dorado</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
-          <tr><td>Santos Dumont Elixír</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
-          <tr><td>LA Hechicera</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
-          <tr><td>Bumbu</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
-          <tr><td>Bumbu X.O.</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
-          <tr><td>Blue Mauritius Gold</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
-          <tr><td>A.H. Riise Non Plus Ultra</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>220 Kč</strong></td></tr>
-          <tr><td>Millonario X.O.</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>220 Kč</strong></td></tr>
+          <tr><td>Diplomatico</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>149 Kč</strong></td></tr>
+          <tr><td>Don Papa</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>149 Kč</strong></td></tr>
+          <tr><td>A.H. Riise X.O. Reserva</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>139 Kč</strong></td></tr>
+          <tr><td>Millonario 15y</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>189 Kč</strong></td></tr>
+          <tr><td>El Dorado</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>149 Kč</strong></td></tr>
+          <tr><td>Santos Dumont Elixír</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>149 Kč</strong></td></tr>
+          <tr><td>LA Hechicera</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>149 Kč</strong></td></tr>
+          <tr><td>Bumbu</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>149 Kč</strong></td></tr>
+          <tr><td>Bumbu X.O.</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>139 Kč</strong></td></tr>
+          <tr><td>Blue Mauritius Gold</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>189 Kč</strong></td></tr>
+          <tr><td>A.H. Riise Non Plus Ultra</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>235 Kč</strong></td></tr>
+          <tr><td>Millonario X.O.</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>235 Kč</strong></td></tr>
         </table>
       </div>
 
       <!-- VÍNO -->
       <div id="vina-tab" class="menu-panel">
         <table class="menu-table">
-          <tr><td>Víno — dle nabídky</td><td class="vol">0,1 l</td><td></td><td class="price"><strong>20 Kč</strong></td></tr>
-          <tr><td>Bohemia Sekt Demi Sec</td><td class="vol">0,75 l</td><td></td><td class="price"><strong>250 Kč</strong></td></tr>
-          <tr><td>Frizzante — dle nabídky</td><td class="vol">0,75 l</td><td class="vol">0,1 l</td><td class="price"><strong>230 Kč</strong> / <strong>30 Kč</strong></td></tr>
-          <tr><td>Frisco</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Víno — dle nabídky</td><td class="vol">0,1 l</td><td></td><td class="price"><strong>24 Kč</strong></td></tr>
+          <tr><td>Bohemia Sekt Demi Sec</td><td class="vol">0,75 l</td><td></td><td class="price"><strong>290 Kč</strong></td></tr>
+          <tr><td>Prosecco</td><td class="vol">0,75 l</td><td class="vol">0,1 l</td><td class="price"><strong>300 Kč</strong> / <strong>35 Kč</strong></td></tr>
+          <tr><td>Frisco</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>49 Kč</strong></td></tr>
         </table>
       </div>
 
       <!-- NEALKO -->
       <div id="nealko-tab" class="menu-panel">
         <table class="menu-table">
-          <tr><td>Limonáda — dle nabídky</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
-          <tr><td>Natura voda</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
-          <tr><td>Cappy — dle nabídky</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
-          <tr><td>Coca Cola</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
-          <tr><td>Fanta</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
-          <tr><td>Tonic</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
-          <tr><td>Red Bull</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>50 Kč</strong></td></tr>
-          <tr><td>Kofola PET</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
-          <tr><td>Hello My Drink PET</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
+          <tr><td>Limonáda — točená</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>28 Kč</strong></td></tr>
+          <tr><td>Natura voda</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>28 Kč</strong></td></tr>
+          <tr><td>Cappy — dle nabídky</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>42 Kč</strong></td></tr>
+          <tr><td>Coca Cola</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>52 Kč</strong></td></tr>
+          <tr><td>Tonic</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>51 Kč</strong></td></tr>
+          <tr><td>Red Bull</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>65 Kč</strong></td></tr>
+          <tr><td>Kofola PET</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>52 Kč</strong></td></tr>
+          <tr><td>Hello My Drink PET</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>28 Kč</strong></td></tr>
           <tr><td>Limonáda PET — dle nabídky</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>30 Kč</strong></td></tr>
           <tr><td>Aquila voda PET</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
         </table>
@@ -1223,35 +1222,35 @@ footer {
       <div id="horke-tab" class="menu-panel">
         <table class="menu-table">
           <tr class="menu-category"><td colspan="4">Horké nápoje</td></tr>
-          <tr><td>Čaj</td><td></td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
-          <tr><td>Grog</td><td></td><td></td><td class="price"><strong>35 Kč</strong></td></tr>
-          <tr><td>Med — 1 porce</td><td></td><td></td><td class="price"><strong>10 Kč</strong></td></tr>
+          <tr><td>Čaj</td><td class="vol"></td><td></td><td class="price"><strong>39 Kč</strong></td></tr>
+          <tr><td>Grog</td><td class="vol"></td><td></td><td class="price"><strong>52 Kč</strong></td></tr>
+          <tr><td>Med — 1 porce</td><td class="vol"></td><td></td><td class="price"><strong>10 Kč</strong></td></tr>
           <tr class="menu-category"><td colspan="4">Káva</td></tr>
-          <tr><td>Turecká</td><td></td><td></td><td class="price"><strong>30 Kč</strong></td></tr>
-          <tr><td>Espresso</td><td></td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
-          <tr><td>Smetana do kávy — 1 porce</td><td></td><td></td><td class="price"><strong>5 Kč</strong></td></tr>
+          <tr><td>Turecká</td><td class="vol"></td><td></td><td class="price"><strong>39 Kč</strong></td></tr>
+          <tr><td>Espresso</td><td class="vol"></td><td></td><td class="price"><strong>48 Kč</strong></td></tr>
+          <tr><td>Cappuccino, Caffè Latte</td><td class="vol"></td><td></td><td class="price"><strong>62 Kč</strong></td></tr>
         </table>
       </div>
 
       <!-- POCHUTINY -->
       <div id="pochutiny-tab" class="menu-panel">
         <table class="menu-table">
-          <tr><td>Křupky arašídové</td><td></td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
-          <tr><td>Arašídy solené</td><td></td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
-          <tr><td>Tyčinky dlouhé</td><td></td><td></td><td class="price"><strong>30 Kč</strong></td></tr>
-          <tr><td>Cibulové kroužky</td><td></td><td></td><td class="price"><strong>30 Kč</strong></td></tr>
-          <tr><td>Cyrilovy brambůrky</td><td></td><td></td><td class="price"><strong>35 Kč</strong></td></tr>
-          <tr><td>Utopenec</td><td></td><td></td><td class="price"><strong>65 Kč</strong></td></tr>
-          <tr><td>Hermelín nakládaný</td><td></td><td></td><td class="price"><strong>85 Kč</strong></td></tr>
+          <tr><td>Křupky arašídové</td><td class="vol"></td><td></td><td class="price"><strong>32 Kč</strong></td></tr>
+          <tr><td>Arašídy solené</td><td class="vol"></td><td></td><td class="price"><strong>32 Kč</strong></td></tr>
+          <tr><td>Tyčinky dlouhé</td><td class="vol"></td><td></td><td class="price"><strong>39 Kč</strong></td></tr>
+          <tr><td>Cibulové kroužky</td><td class="vol"></td><td></td><td class="price"><strong>39 Kč</strong></td></tr>
+          <tr><td>Cyrilovy brambůrky</td><td class="vol"></td><td></td><td class="price"><strong>42 Kč</strong></td></tr>
+          <tr><td>Utopenec</td><td class="vol"></td><td></td><td class="price"><strong>79 Kč</strong></td></tr>
+          <tr><td>Hermelín nakládaný</td><td class="vol"></td><td></td><td class="price"><strong>95 Kč</strong></td></tr>
         </table>
       </div>
 
       <!-- OSTATNÍ -->
       <div id="ostatni-tab" class="menu-panel">
         <table class="menu-table">
-          <tr><td>Žvýkačky</td><td></td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
-          <tr><td>Zapalovač</td><td></td><td></td><td class="price"><strong>15 Kč</strong></td></tr>
-          <tr><td>Kulečník — 1 hodina</td><td></td><td></td><td class="price"><strong>99 Kč</strong></td></tr>
+          <tr><td>Žvýkačky</td><td class="vol"></td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
+          <tr><td>Zapalovač</td><td class="vol"></td><td></td><td class="price"><strong>15 Kč</strong></td></tr>
+          <tr><td>Kulečník — 1 hodina</td><td class="vol"></td><td></td><td class="price"><strong>200 Kč</strong></td></tr>
         </table>
       </div>
     </div>
@@ -1380,14 +1379,11 @@ footer {
       </div>
 
       <div class="reveal" style="transition-delay:0.15s">
-        <div class="map-placeholder">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1" opacity="0.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <p style="font-size:14px;color:var(--text-muted);text-align:center;">J. E. Purkyně 493<br>686 06 Uherské Hradiště</p>
-          <p style="font-size:12px;color:var(--text-faint);">GPS: 49.0653219N, 17.4554803E</p>
-          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-            <a href="https://mapy.cz/zakladni?x=17.4554482&y=49.0653536&z=17" target="_blank" rel="noopener" class="btn-gold" style="font-size:12px;padding:10px 18px;">Otevřít mapu</a>
-          </div>
+        <div class="map-embed">
+          <iframe title="Mapa – Pivnice U Dolečka" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=17.4505%2C49.0630%2C17.4605%2C49.0676&amp;layer=mapnik&amp;marker=49.0653219%2C17.4554803"></iframe>
         </div>
+        <p style="font-size:13px;color:var(--text-muted);text-align:center;margin-top:12px;">J. E. Purkyně 493, 686 06 Uherské Hradiště<br><a href="https://mapy.cz/zakladni?x=17.4554803&y=49.0653219&z=17&source=coor&id=17.4554803%2C49.0653219" target="_blank" rel="noopener" style="color:var(--gold)">Otevřít v Mapy.cz</a></p>
       </div>
     </div>
   </div>
@@ -1398,7 +1394,7 @@ footer {
   <div class="footer-inner">
     <div class="footer-logo">Pivnice U Dolečka</div>
     <div class="footer-copy">
-      © 2026 Pivnice U DOLEČKA, Uherské Hradiště &nbsp;·&nbsp; IČ: 19393105
+      © 2026 Pivnice U DOLEČKA, Uherské Hradiště &nbsp;·&nbsp; IČ: 24979571
     </div>
     <div class="footer-social">
       <a href="https://www.facebook.com/udolecka" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
