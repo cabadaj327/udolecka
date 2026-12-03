@@ -1,86 +1,1477 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plánování směn</title>
-<link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivnice U DOLEČKA — Uherské Hradiště</title>
+<meta name="description" content="Legendární pivnice v Uherském Hradišti. Nepasterizovaná Plzeň z tanku, prémiové rumy, letní zahrádka s dětským hřištěm.">
+<meta property="og:title" content="Pivnice U DOLEČKA">
+<meta property="og:description" content="Legendární pivnice v Uherském Hradišti">
+<link rel="canonical" href="https://www.udolecka.cz/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C19D60;
+  --gold-light: #D4B47A;
+  --gold-pale: rgba(193,157,96,0.12);
+  --dark: #0F0C06;
+  --dark2: #1A1409;
+  --dark3: #231C0D;
+  --dark4: #2E2510;
+  --text: #F5EDD8;
+  --text-muted: rgba(245,237,216,0.55);
+  --text-faint: rgba(245,237,216,0.3);
+  --border: rgba(193,157,96,0.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.6;
+}
+
+/* ─── TYPOGRAPHY ─── */
+.serif { font-family: 'Playfair Display', serif; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  background: rgba(15,12,6,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 64px;
+  transition: background 0.3s;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-phone {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-reserve {
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-reserve:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+.nav-burger { display: none; background: none; border: none; cursor: pointer; color: var(--text); font-size: 22px; }
+
+/* ─── HERO ─── */
+#home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 2rem 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(193,157,96,0.06) 0%, transparent 70%),
+    linear-gradient(180deg, var(--dark) 0%, var(--dark2) 50%, var(--dark) 100%);
+}
+
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(193,157,96,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(193,157,96,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s ease forwards;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '';
+  width: 32px;
+  height: 0.5px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s ease forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s ease forwards;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s ease forwards;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, transform 0.15s;
+  border: none;
+  cursor: pointer;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 14px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  border: 0.5px solid rgba(245,237,216,0.25);
+  transition: border-color 0.2s, transform 0.15s;
+  cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+.hero-info {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 1.0s ease forwards;
+}
+
+.hero-info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+}
+
+.hero-info-item svg { color: var(--gold); opacity: 0.8; }
+
+/* ─── BEER TICKER ─── */
+.beer-ticker {
+  background: var(--gold);
+  padding: 14px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 0;
+  animation: ticker 22s linear infinite;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 32px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dark);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ticker-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--dark);
+  opacity: 0.35;
+  flex-shrink: 0;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── SECTIONS COMMON ─── */
+section { padding: 96px 2rem; }
+
+.container { max-width: 1100px; margin: 0 auto; }
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 48px;
+  height: 0.5px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+/* ─── PIVA NA ČEPU ─── */
+#piva { background: var(--dark2); }
+
+.piva-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 48px;
+}
+
+.pivo-card {
+  background: var(--dark3);
+  padding: 32px 28px;
+  transition: background 0.2s;
+  position: relative;
+}
+
+.pivo-card:hover { background: var(--dark4); }
+
+.pivo-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.pivo-card:hover::before { transform: scaleX(1); }
+
+.pivo-badge {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--gold-pale);
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+
+.pivo-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pivo-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.pivo-price {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.price-tag {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.price-tag strong {
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+/* ─── O PIVNICI ─── */
+#opivnici {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+#opivnici::before {
+  content: '';
+  position: absolute;
+  right: -200px;
+  top: -100px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(193,157,96,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+.about-text p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.about-quote {
+  border-left: 2px solid var(--gold);
+  padding: 16px 24px;
+  margin: 28px 0;
+  background: var(--gold-pale);
+  border-radius: 0 4px 4px 0;
+}
+
+.about-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--text) !important;
+  line-height: 1.6;
+  margin: 0 !important;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feature-card {
+  background: var(--dark3);
+  border: 0.5px solid var(--border);
+  border-radius: 6px;
+  padding: 20px 22px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.feature-card:hover {
+  border-color: rgba(193,157,96,0.4);
+  background: var(--dark4);
+}
+
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  background: var(--gold-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+  color: var(--gold);
+}
+
+.feature-body strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.feature-body span {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ─── NÁPOJOVÝ LÍSTEK ─── */
+#napoje {
+  background: var(--dark2);
+}
+
+.menu-tabs {
+  display: flex;
+  gap: 0;
+  margin-top: 40px;
+  margin-bottom: 0;
+  border-bottom: 0.5px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.menu-tab {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-faint);
+  padding: 12px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -0.5px;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.menu-tab:hover { color: var(--text-muted); }
+
+.menu-tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.menu-panel { display: none; padding-top: 32px; }
+.menu-panel.active { display: block; }
+
+.menu-table {
+  width: 100%;
+  border-collapse: collapse;
+  max-width: 680px;
+}
+
+.menu-table tr {
+  border-bottom: 0.5px solid rgba(193,157,96,0.08);
+  transition: background 0.15s;
+}
+
+.menu-table tr:hover { background: rgba(193,157,96,0.04); }
+
+.menu-table td {
+  padding: 12px 8px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.menu-table td:first-child { color: var(--text); padding-left: 0; }
+.menu-table td.vol { color: var(--text-faint); font-size: 12px; text-align: right; }
+.menu-table td.price { text-align: right; padding-right: 0; }
+.menu-table td.price strong { color: var(--gold); font-size: 14px; font-weight: 500; }
+
+.menu-category {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 20px 8px 8px 0;
+  font-weight: 500;
+  border-bottom: 0.5px solid var(--border);
+}
+
+/* ─── FOTOGALERIE ─── */
+#galerie { background: var(--dark); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.gallery-item {
+  background: var(--dark3);
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  position: relative;
+}
+
+.gallery-item.wide {
+  grid-column: span 2;
+  aspect-ratio: 8/3;
+}
+
+.gallery-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-faint);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.gallery-placeholder svg { opacity: 0.3; }
+
+.gallery-label {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 24px;
+  opacity: 0.7;
+}
+
+/* ─── KONTAKT ─── */
+#kontakt { background: var(--dark2); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+.contact-info { display: flex; flex-direction: column; gap: 32px; }
+
+.contact-block {}
+.contact-block h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.contact-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--gold-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.contact-detail p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.contact-detail a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.contact-detail a:hover { color: var(--gold); }
+
+.hours-table { width: 100%; border-collapse: collapse; }
+.hours-table tr { border-bottom: 0.5px solid rgba(193,157,96,0.08); }
+.hours-table td { padding: 9px 0; font-size: 14px; }
+.hours-table td:first-child { color: var(--text-muted); }
+.hours-table td:last-child { text-align: right; color: var(--text); font-weight: 500; }
+.hours-table tr.today td { color: var(--gold) !important; }
+
+.map-placeholder {
+  background: var(--dark3);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.map-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--gold);
+  text-decoration: none;
+  border: 0.5px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.map-link:hover { border-color: var(--gold); background: var(--gold-pale); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--dark);
+  border-top: 0.5px solid var(--border);
+  padding: 32px 2rem;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  border: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ─── ANIMACE ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── SCROLL TO TOP ─── */
+.scroll-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 42px;
+  height: 42px;
+  background: var(--gold);
+  color: var(--dark);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 800;
+  text-decoration: none;
+}
+
+.scroll-top.visible { opacity: 1; pointer-events: auto; }
+
+/* ─── MOBILE NAV ─── */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--dark);
+  z-index: 850;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-close {
+  position: absolute;
+  top: 20px; right: 24px;
+  background: none; border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .nav-links { display: none; }
+  .nav-reserve { display: none; }
+  .nav-burger { display: block; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item.wide { grid-column: span 2; }
+  .piva-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  section { padding: 64px 1.25rem; }
+  nav { padding: 0 1.25rem; }
+  .hero-title { font-size: 36px; }
+  .piva-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item.wide { grid-column: span 1; aspect-ratio: 4/3; }
+}
+</style>
 </head>
 <body>
-<div id="loginScreen" class="login-screen">
-  <div class="login-box">
-    <h1>Plánování směn</h1>
-    <p>Zadej sdílené heslo firmy pro přístup k rozpisu.</p>
-    <form id="loginForm">
-      <input type="password" id="loginPassword" placeholder="Heslo" required autofocus>
-      <button type="submit">Přihlásit</button>
-    </form>
-    <p id="loginError" class="login-error"></p>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Pivnice U Dolečka</a>
+  <ul class="nav-links">
+    <li><a href="#piva">Piva na čepu</a></li>
+    <li><a href="#opivnici">O pivnici</a></li>
+    <li><a href="#napoje">Nápojový lístek</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:+420601202333" class="nav-phone">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1.17h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      601 202 333
+    </a>
+    <a href="tel:+420601202333" class="nav-reserve">Rezervovat stůl</a>
+    <button class="nav-burger" id="burgerBtn" aria-label="Menu">&#9776;</button>
   </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="closeMenu">&#10005;</button>
+  <a href="#piva" class="mobile-link">Piva na čepu</a>
+  <a href="#opivnici" class="mobile-link">O pivnici</a>
+  <a href="#napoje" class="mobile-link">Nápojový lístek</a>
+  <a href="#galerie" class="mobile-link">Galerie</a>
+  <a href="#kontakt" class="mobile-link">Kontakt</a>
+  <a href="tel:+420601202333" style="font-size:18px;color:var(--gold);margin-top:16px;">601 202 333</a>
 </div>
 
-<div class="app hidden" id="appRoot">
-
-  <header class="app-header">
-    <h1>Plánování směn</h1>
-    <div class="month-nav">
-      <button id="prevMonth" title="Předchozí měsíc">&larr;</button>
-      <span id="monthLabel"></span>
-      <button id="nextMonth" title="Další měsíc">&rarr;</button>
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Uherské Hradiště</div>
+    <h1 class="hero-title serif">Legendární pivnice<br><em>od generace ke generaci</em></h1>
+    <p class="hero-sub">Nepasterizovaná Plzeň přímo z tanku, výběr přes 30 prémiových rumů a letní zahrádka s dětským hřištěm. Místo, kde se čas zastavil a pivo chutná jak má.</p>
+    <div class="hero-cta">
+      <a href="tel:+420601202333" class="btn-gold">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1.17h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        Rezervovat stůl
+      </a>
+      <a href="#napoje" class="btn-outline">Nápojový lístek</a>
     </div>
-    <button id="logoutBtn" class="logout-btn" title="Odhlásit">Odhlásit</button>
-  </header>
-
-  <div class="layout">
-
-    <aside class="sidebar">
-      <h2>Zaměstnanci</h2>
-      <ul id="employeeList" class="employee-list"></ul>
-      <form id="addEmployeeForm" class="add-employee-form">
-        <input type="text" id="newEmployeeName" placeholder="Jméno zaměstnance" maxlength="40" required>
-        <button type="submit">Přidat</button>
-      </form>
-
-      <h2>Přehled směn v měsíci</h2>
-      <ul id="summaryList" class="summary-list"></ul>
-
-      <div class="sidebar-actions">
-        <button id="printBtn">Tisk / export do PDF</button>
-        <button id="csvBtn">Export do CSV</button>
-        <button id="clearMonthBtn" class="danger">Vymazat rozpis měsíce</button>
+    <div class="hero-info">
+      <div class="hero-info-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C19D60" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Po–Čt &amp; Ne: 10–22 hod
       </div>
-    </aside>
-
-    <main class="calendar-wrap">
-      <div class="legend">
-        <span class="legend-item"><span class="dot morning"></span>Ráno</span>
-        <span class="legend-item"><span class="dot afternoon"></span>Odpoledne</span>
-        <span class="legend-item"><span class="dot fullday"></span>Celý den</span>
+      <div class="hero-info-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C19D60" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Pá–So: 10–00 hod
       </div>
-      <div id="calendar" class="calendar"></div>
-    </main>
+      <div class="hero-info-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C19D60" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        J. E. Purkyně 493, Uh. Hradiště
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- BEER TICKER -->
+<div class="beer-ticker" aria-label="Piva na čepu">
+  <div class="ticker-track" id="ticker">
+    <span class="ticker-item">Pilsner Urquell 12°</span><span class="ticker-dot"></span>
+    <span class="ticker-item">z tanku — nepasterizovaný</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Radegast 10° z tanku</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Radegast 12° Ryze Hořká</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Kozel 11°</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Kozel Černý 10°</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Pivo řezané</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Birell Pomelo &amp; Grep</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Pilsner Urquell 12°</span><span class="ticker-dot"></span>
+    <span class="ticker-item">z tanku — nepasterizovaný</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Radegast 10° z tanku</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Radegast 12° Ryze Hořká</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Kozel 11°</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Kozel Černý 10°</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Pivo řezané</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Birell Pomelo &amp; Grep</span><span class="ticker-dot"></span>
   </div>
 </div>
 
-<div id="dayModal" class="modal hidden">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3 id="modalDate"></h3>
-      <button id="closeModal" class="close-btn" title="Zavřít">&times;</button>
-    </div>
-    <p class="modal-hint">Pro každého zaměstnance vyber jeho směnu v tento den.</p>
-    <div id="modalEmployeeList" class="modal-employee-list"></div>
-    <div class="modal-footer">
-      <button id="saveDay">Uložit</button>
+<!-- PIVA NA ČEPU -->
+<section id="piva">
+  <div class="container">
+    <div class="section-label reveal">Čepujeme</div>
+    <h2 class="section-title reveal serif">Piva na čepu</h2>
+    <p class="reveal" style="color:var(--text-muted);font-size:15px;font-weight:300;max-width:520px;line-height:1.7;margin-top:8px;">Naše největší pýcha — Plzeň čepovaná přímo z tanku. Nepasterizovaná, živá, s plnou chutí jak ji znáte z pivovaru.</p>
+
+    <div class="piva-grid reveal" style="transition-delay:0.1s">
+
+      <div class="pivo-card">
+        <div class="pivo-badge">Z tanku</div>
+        <div class="pivo-name serif">Pilsner Urquell 12°</div>
+        <div class="pivo-desc">Světlý plzeňský ležák čepovaný přímo z tanku. Nepasterizovaný, s plnou chmelovou hořkostí.</div>
+        <div class="pivo-price">
+          <div class="price-tag">0,5 l <strong>56 Kč</strong></div>
+          <div class="price-tag">0,3 l <strong>45 Kč</strong></div>
+        </div>
+      </div>
+
+      <div class="pivo-card">
+        <div class="pivo-badge">Z tanku</div>
+        <div class="pivo-name serif">Radegast 10°</div>
+        <div class="pivo-desc">Rázná desítka z tanku — lehčí, svěží, ideální na delší posezení.</div>
+        <div class="pivo-price">
+          <div class="price-tag">0,5 l <strong>40 Kč</strong></div>
+          <div class="price-tag">0,3 l <strong>30 Kč</strong></div>
+        </div>
+      </div>
+
+      <div class="pivo-card">
+        <div class="pivo-badge">Čepované</div>
+        <div class="pivo-name serif">Radegast 12° Ryze Hořká</div>
+        <div class="pivo-desc">Plná dvanáctka s výraznou chmelovou hořkostí. Pro znalce.</div>
+        <div class="pivo-price">
+          <div class="price-tag">0,5 l <strong>45 Kč</strong></div>
+          <div class="price-tag">0,3 l <strong>35 Kč</strong></div>
+        </div>
+      </div>
+
+      <div class="pivo-card">
+        <div class="pivo-badge">Čepované</div>
+        <div class="pivo-name serif">Kozel 11°</div>
+        <div class="pivo-desc">Výrazný ležák s jemnou sladovostí, ideálně vychlazený.</div>
+        <div class="pivo-price">
+          <div class="price-tag">0,5 l <strong>42 Kč</strong></div>
+          <div class="price-tag">0,3 l <strong>30 Kč</strong></div>
+        </div>
+      </div>
+
+      <div class="pivo-card">
+        <div class="pivo-badge">Čepované</div>
+        <div class="pivo-name serif">Kozel Černý 10°</div>
+        <div class="pivo-desc">Tmavý ležák s karamelovou chutí a jemnou hořkostí. Klasika v tmavé.</div>
+        <div class="pivo-price">
+          <div class="price-tag">0,5 l <strong>40 Kč</strong></div>
+          <div class="price-tag">0,3 l <strong>30 Kč</strong></div>
+        </div>
+      </div>
+
+      <div class="pivo-card">
+        <div class="pivo-badge">Nealko</div>
+        <div class="pivo-name serif">Birell Pomelo &amp; Grep</div>
+        <div class="pivo-desc">Nealkoholické pivo s citrusovou svěžestí — pro řidiče i abstinenty.</div>
+        <div class="pivo-price">
+          <div class="price-tag">0,5 l <strong>40 Kč</strong></div>
+          <div class="price-tag">0,3 l <strong>30 Kč</strong></div>
+        </div>
+      </div>
+
     </div>
   </div>
-</div>
+</section>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="js/firebase-config.js"></script>
-<script src="js/app.js"></script>
+<!-- O PIVNICI -->
+<section id="opivnici">
+  <div class="container">
+    <div class="section-label reveal">Náš příběh</div>
+    <h2 class="section-title reveal serif">Proč zrovna Dolečka?</h2>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Pivnice U Dolečka stojí v Uherském Hradišti už desítky let. Přišli sem táti se syny, vrátili se jako kamarádi, teď přivádějí vlastní děti na zahrádku. Tady nezáleží na trendech — záleží na tom, aby pivo bylo dobré a vy jste se cítili doma.</p>
+        <div class="about-quote">
+          <p>U nás se čepuje Plzeň přímo z tanku — nepasterizovaná, živá, tak jak ji znáte z pivovaru. A kdo přijde na jedno, většinou zůstane na dvě.</p>
+        </div>
+        <p>Na letní zahrádce si sednete pod širým nebem, děti si hrají na hřišti a vy konečně máte chvíli pro sebe. V zimě vás přivítají útulné vnitřní prostory. Jsme otevřeni každý den.</p>
+        <p>Kromě čerstvého piva nabízíme výběr přes 30 prémiových rumů — od klasiky po sběratelské kousky jako A.H. Riise nebo Millonario X.O.</p>
+      </div>
+
+      <div class="feature-list reveal" style="transition-delay:0.15s">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 8C8 10 5.9 16.17 3.82 19.5"/><path d="M17 8l4-4"/><path d="M17 8v9a4 4 0 01-8 0V5a2 2 0 00-4 0v3"/></svg>
+          </div>
+          <div class="feature-body">
+            <strong>Letní zahrádka s hřištěm</strong>
+            <span>Klidné posezení pro celou rodinu. Děti si hrají, vy si dáte v klidu pivo — a máte je stále na očích.</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2c0 6-8 10-8 10s8 4 8 10"/><path d="M12 2c0 6 8 10 8 10s-8 4-8 10"/></svg>
+          </div>
+          <div class="feature-body">
+            <strong>Grilovací akce v létě</strong>
+            <span>Pořádáme sezónní grilovačky. Sledujte Facebook — termíny oznamujeme předem.</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+          </div>
+          <div class="feature-body">
+            <strong>Pronájem prostor pro soukromé akce</strong>
+            <span>Narozeniny, výročí, sraz ročníku. Vnitřní prostory i zahrádka. Kontaktujte nás.</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="feature-body">
+            <strong>30+ prémiových rumů</strong>
+            <span>Diplomatico, Don Papa, El Dorado, A.H. Riise, Bumbu a další. Pro ty, kdo chtějí víc než pivo.</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20"/></svg>
+          </div>
+          <div class="feature-body">
+            <strong>Vhodné i pro cyklisty</strong>
+            <span>Skvělá zastávka na cyklotrase Uherskohradišťskem. Zastavte se na osvěžení.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NÁPOJOVÝ LÍSTEK -->
+<section id="napoje">
+  <div class="container">
+    <div class="section-label reveal">Celá nabídka</div>
+    <h2 class="section-title reveal serif">Nápojový lístek</h2>
+
+    <div class="reveal" style="transition-delay:0.1s">
+      <div class="menu-tabs" role="tablist">
+        <button class="menu-tab active" onclick="switchTab(this,'piva-tab')" role="tab" aria-selected="true">Piva</button>
+        <button class="menu-tab" onclick="switchTab(this,'destilaty-tab')" role="tab">Destiláty</button>
+        <button class="menu-tab" onclick="switchTab(this,'vina-tab')" role="tab">Víno &amp; cidery</button>
+        <button class="menu-tab" onclick="switchTab(this,'nealko-tab')" role="tab">Nealko nápoje</button>
+        <button class="menu-tab" onclick="switchTab(this,'horke-tab')" role="tab">Horké nápoje</button>
+        <button class="menu-tab" onclick="switchTab(this,'pochutiny-tab')" role="tab">Pochutiny</button>
+        <button class="menu-tab" onclick="switchTab(this,'ostatni-tab')" role="tab">Ostatní</button>
+      </div>
+
+      <!-- PIVA -->
+      <div id="piva-tab" class="menu-panel active">
+        <table class="menu-table">
+          <tr class="menu-category"><td colspan="4">Čepovaná piva</td></tr>
+          <tr><td>Pilsner Urquell 12° <em style="font-size:11px;color:var(--gold);margin-left:6px;">z tanku</em></td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>56 Kč</strong> / <strong>45 Kč</strong></td></tr>
+          <tr><td>Radegast 10° <em style="font-size:11px;color:var(--gold);margin-left:6px;">z tanku</em></td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>40 Kč</strong> / <strong>30 Kč</strong></td></tr>
+          <tr><td>Radegast 12° Ryze Hořká</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>45 Kč</strong> / <strong>35 Kč</strong></td></tr>
+          <tr><td>Kozel 11°</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>42 Kč</strong> / <strong>30 Kč</strong></td></tr>
+          <tr><td>Kozel černý 10°</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>40 Kč</strong> / <strong>30 Kč</strong></td></tr>
+          <tr><td>Pivo řezané</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>40 Kč</strong> / <strong>30 Kč</strong></td></tr>
+          <tr><td>Birell Pomelo &amp; Grep (čepované)</td><td class="vol">0,5 l</td><td class="vol">0,3 l</td><td class="price"><strong>40 Kč</strong> / <strong>30 Kč</strong></td></tr>
+          <tr class="menu-category"><td colspan="4">Lahvová a plechová piva</td></tr>
+          <tr><td>Birell — láhev</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>35 Kč</strong></td></tr>
+          <tr><td>Radegast 12° — plech</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+        </table>
+      </div>
+
+      <!-- DESTILÁTY -->
+      <div id="destilaty-tab" class="menu-panel">
+        <table class="menu-table">
+          <tr class="menu-category"><td colspan="4">Klasické destiláty</td></tr>
+          <tr><td>Borovička</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
+          <tr><td>Rum</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
+          <tr><td>Zelená</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
+          <tr><td>Hořká</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
+          <tr><td>Režná</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
+          <tr><td>Vodka pražská</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>30 Kč</strong> / <strong>15 Kč</strong></td></tr>
+          <tr><td>Slivovice</td><td class="vol">0,05 l</td><td class="vol">0,02 l</td><td class="price"><strong>55 Kč</strong> / <strong>25 Kč</strong></td></tr>
+          <tr class="menu-category"><td colspan="4">Likéry a whisky</td></tr>
+          <tr><td>Jelzin — Fík, Kirsch</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>35 Kč</strong></td></tr>
+          <tr><td>Fernet — Originál, Citrus</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Myslivec</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Becherovka</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Spišská borovička</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Republica</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>45 Kč</strong></td></tr>
+          <tr><td>Finlandia</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>45 Kč</strong></td></tr>
+          <tr><td>Captain Morgan</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>45 Kč</strong></td></tr>
+          <tr><td>Jägermeister</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>45 Kč</strong></td></tr>
+          <tr><td>Beefeater</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>50 Kč</strong></td></tr>
+          <tr><td>Tatranský čaj</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>60 Kč</strong></td></tr>
+          <tr><td>Tullamore Dew</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>50 Kč</strong></td></tr>
+          <tr><td>Jack Daniel's — Original, Fire, Honey</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>70 Kč</strong></td></tr>
+          <tr><td>Jameson</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>55 Kč</strong></td></tr>
+          <tr class="menu-category"><td colspan="4">Prémiové rumy</td></tr>
+          <tr><td>Diplomatico</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
+          <tr><td>Don Papa</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
+          <tr><td>A.H. Riise X.O. Reserva</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
+          <tr><td>Millonario 15y</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
+          <tr><td>El Dorado</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
+          <tr><td>Santos Dumont Elixír</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
+          <tr><td>LA Hechicera</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
+          <tr><td>Bumbu</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
+          <tr><td>Bumbu X.O.</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
+          <tr><td>Blue Mauritius Gold</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>110 Kč</strong></td></tr>
+          <tr><td>A.H. Riise Non Plus Ultra</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>220 Kč</strong></td></tr>
+          <tr><td>Millonario X.O.</td><td class="vol">0,05 l</td><td></td><td class="price"><strong>220 Kč</strong></td></tr>
+        </table>
+      </div>
+
+      <!-- VÍNO -->
+      <div id="vina-tab" class="menu-panel">
+        <table class="menu-table">
+          <tr><td>Víno — dle nabídky</td><td class="vol">0,1 l</td><td></td><td class="price"><strong>20 Kč</strong></td></tr>
+          <tr><td>Bohemia Sekt Demi Sec</td><td class="vol">0,75 l</td><td></td><td class="price"><strong>250 Kč</strong></td></tr>
+          <tr><td>Frizzante — dle nabídky</td><td class="vol">0,75 l</td><td class="vol">0,1 l</td><td class="price"><strong>230 Kč</strong> / <strong>30 Kč</strong></td></tr>
+          <tr><td>Frisco</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+        </table>
+      </div>
+
+      <!-- NEALKO -->
+      <div id="nealko-tab" class="menu-panel">
+        <table class="menu-table">
+          <tr><td>Limonáda — dle nabídky</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
+          <tr><td>Natura voda</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
+          <tr><td>Cappy — dle nabídky</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Coca Cola</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Fanta</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Tonic</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Red Bull</td><td class="vol">0,25 l</td><td></td><td class="price"><strong>50 Kč</strong></td></tr>
+          <tr><td>Kofola PET</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Hello My Drink PET</td><td class="vol">0,33 l</td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
+          <tr><td>Limonáda PET — dle nabídky</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>30 Kč</strong></td></tr>
+          <tr><td>Aquila voda PET</td><td class="vol">0,5 l</td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
+        </table>
+      </div>
+
+      <!-- HORKÉ -->
+      <div id="horke-tab" class="menu-panel">
+        <table class="menu-table">
+          <tr class="menu-category"><td colspan="4">Horké nápoje</td></tr>
+          <tr><td>Čaj</td><td></td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
+          <tr><td>Grog</td><td></td><td></td><td class="price"><strong>35 Kč</strong></td></tr>
+          <tr><td>Med — 1 porce</td><td></td><td></td><td class="price"><strong>10 Kč</strong></td></tr>
+          <tr class="menu-category"><td colspan="4">Káva</td></tr>
+          <tr><td>Turecká</td><td></td><td></td><td class="price"><strong>30 Kč</strong></td></tr>
+          <tr><td>Espresso</td><td></td><td></td><td class="price"><strong>40 Kč</strong></td></tr>
+          <tr><td>Smetana do kávy — 1 porce</td><td></td><td></td><td class="price"><strong>5 Kč</strong></td></tr>
+        </table>
+      </div>
+
+      <!-- POCHUTINY -->
+      <div id="pochutiny-tab" class="menu-panel">
+        <table class="menu-table">
+          <tr><td>Křupky arašídové</td><td></td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
+          <tr><td>Arašídy solené</td><td></td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
+          <tr><td>Tyčinky dlouhé</td><td></td><td></td><td class="price"><strong>30 Kč</strong></td></tr>
+          <tr><td>Cibulové kroužky</td><td></td><td></td><td class="price"><strong>30 Kč</strong></td></tr>
+          <tr><td>Cyrilovy brambůrky</td><td></td><td></td><td class="price"><strong>35 Kč</strong></td></tr>
+          <tr><td>Utopenec</td><td></td><td></td><td class="price"><strong>65 Kč</strong></td></tr>
+          <tr><td>Hermelín nakládaný</td><td></td><td></td><td class="price"><strong>85 Kč</strong></td></tr>
+        </table>
+      </div>
+
+      <!-- OSTATNÍ -->
+      <div id="ostatni-tab" class="menu-panel">
+        <table class="menu-table">
+          <tr><td>Žvýkačky</td><td></td><td></td><td class="price"><strong>25 Kč</strong></td></tr>
+          <tr><td>Zapalovač</td><td></td><td></td><td class="price"><strong>15 Kč</strong></td></tr>
+          <tr><td>Kulečník — 1 hodina</td><td></td><td></td><td class="price"><strong>99 Kč</strong></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="container">
+    <div class="section-label reveal">Fotografie</div>
+    <h2 class="section-title reveal serif">Naše prostory</h2>
+    <p class="reveal" style="color:var(--text-muted);font-size:15px;font-weight:300;max-width:500px;line-height:1.7;margin-top:8px;margin-bottom:0">Letní zahrádka, dětské hřiště, grilovací akce i útulné vnitřní prostory.</p>
+
+    <div class="gallery-grid reveal" style="transition-delay:0.1s">
+      <div class="gallery-item wide">
+        <div class="gallery-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Zahrádka s posezením</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Dětské hřiště</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Vnitřní prostory</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Grilovací akce</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Čepování z tanku</span>
+        </div>
+      </div>
+      <div class="gallery-item wide">
+        <div class="gallery-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Prémiové rumy — bar</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="gallery-label reveal" style="transition-delay:0.2s">Více fotek na <a href="https://www.facebook.com/udolecka" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;">Facebooku</a></p>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="container">
+    <div class="section-label reveal">Kde nás najdete</div>
+    <h2 class="section-title reveal serif">Kontakt &amp; otevírací doba</h2>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+
+        <div class="contact-block">
+          <h3>Pivnice U Dolečka</h3>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-detail">
+              <p>J. E. Purkyně 493<br>686 06 Uherské Hradiště</p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1.17h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div class="contact-detail">
+              <p><a href="tel:+420601202333">601 202 333</a></p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-detail">
+              <p><a href="mailto:pivnice@udolecka.cz">pivnice@udolecka.cz</a></p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20"/></svg>
+            </div>
+            <div class="contact-detail">
+              <p><a href="https://www.udolecka.cz" target="_blank" rel="noopener">www.udolecka.cz</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <h3>Otevírací doba</h3>
+          <table class="hours-table" id="hoursTable">
+            <tr><td>Pondělí</td><td>10:00 – 22:00</td></tr>
+            <tr><td>Úterý</td><td>10:00 – 22:00</td></tr>
+            <tr><td>Středa</td><td>10:00 – 22:00</td></tr>
+            <tr><td>Čtvrtek</td><td>10:00 – 22:00</td></tr>
+            <tr><td>Pátek</td><td>10:00 – 00:00</td></tr>
+            <tr><td>Sobota</td><td>10:00 – 00:00</td></tr>
+            <tr><td>Neděle</td><td>10:00 – 22:00</td></tr>
+          </table>
+        </div>
+
+        <div class="map-links">
+          <a href="https://mapy.cz/zakladni?x=17.4554482&y=49.0653536&z=17&q=Pivnice%20U%20Dole%C4%8Dka" target="_blank" rel="noopener" class="map-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Mapy.cz
+          </a>
+          <a href="https://maps.google.com/?q=Pivnice+U+Dolecka+Uherske+Hradiste" target="_blank" rel="noopener" class="map-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Google Maps
+          </a>
+          <a href="https://waze.com/ul?q=Pivnice+U+Dolecka+Uherske+Hradiste" target="_blank" rel="noopener" class="map-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Waze
+          </a>
+        </div>
+
+      </div>
+
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="map-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1" opacity="0.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p style="font-size:14px;color:var(--text-muted);text-align:center;">J. E. Purkyně 493<br>686 06 Uherské Hradiště</p>
+          <p style="font-size:12px;color:var(--text-faint);">GPS: 49.0653219N, 17.4554803E</p>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <a href="https://mapy.cz/zakladni?x=17.4554482&y=49.0653536&z=17" target="_blank" rel="noopener" class="btn-gold" style="font-size:12px;padding:10px 18px;">Otevřít mapu</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Pivnice U Dolečka</div>
+    <div class="footer-copy">
+      © 2026 Pivnice U DOLEČKA, Uherské Hradiště &nbsp;·&nbsp; IČ: 19393105
+    </div>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/udolecka" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<a href="#home" class="scroll-top" id="scrollTop" aria-label="Zpět nahoru">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</a>
+
+<script>
+// Tab switching
+function switchTab(btn, panelId) {
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// Highlight today in hours table
+(function(){
+  var days = [6,0,1,2,3,4,5];
+  var today = new Date().getDay();
+  var idx = days.indexOf(today);
+  var rows = document.querySelectorAll('#hoursTable tr');
+  if(rows[idx]) rows[idx].classList.add('today');
+})();
+
+// Scroll reveal
+var observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+
+// Scroll to top button
+window.addEventListener('scroll', function(){
+  var btn = document.getElementById('scrollTop');
+  if(window.scrollY > 400){ btn.classList.add('visible'); }
+  else { btn.classList.remove('visible'); }
+});
+
+// Mobile menu
+document.getElementById('burgerBtn').addEventListener('click', function(){
+  document.getElementById('mobileMenu').classList.add('open');
+});
+document.getElementById('closeMenu').addEventListener('click', function(){
+  document.getElementById('mobileMenu').classList.remove('open');
+});
+document.querySelectorAll('.mobile-link').forEach(function(link){
+  link.addEventListener('click', function(){
+    document.getElementById('mobileMenu').classList.remove('open');
+  });
+});
+
+// Nav background on scroll
+window.addEventListener('scroll', function(){
+  var nav = document.getElementById('navbar');
+  if(window.scrollY > 80){
+    nav.style.borderBottomColor = 'rgba(193,157,96,0.25)';
+  } else {
+    nav.style.borderBottomColor = 'rgba(193,157,96,0.18)';
+  }
+});
+</script>
 </body>
 </html>
