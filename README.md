@@ -1,22 +1,17 @@
-# Plánování směn
+# Pivnice U Dolečka
 
-Jednoduchá webová aplikace pro plánování směn malé firmy (10 zaměstnanců).
+Webové stránky pivnice U Dolečka, Uherské Hradiště.
 
-## Funkce
+Jde o jednostránkový statický web v jediném souboru `index.html` (HTML, CSS a JavaScript dohromady, bez build kroku).
 
-- Kalendář na měsíc dopředu (navigace mezi měsíci šipkami)
-- Tři typy směn: **Ráno**, **Odpoledne**, **Celý den**
-- Kliknutím na den se otevře okno, kde pro každého zaměstnance vybereš jeho směnu
-- Správa zaměstnanců (přidání, přejmenování, odebrání) v levém panelu
-- Přehled počtu odpracovaných směn za měsíc pro každého zaměstnance (pro spravedlivé rozvržení)
-- Export rozpisu do CSV a tisk / export do PDF (přes tisk prohlížeče)
-- Data se ukládají přímo v prohlížeči (localStorage) — není potřeba žádný server ani instalace
+## Nasazení
 
-## Použití
+Web se publikuje přes GitHub Pages. Po každé změně souboru `index.html` ve větvi `claude/shift-planning-app-i32hfr` se spustí workflow `.github/workflows/deploy-pages.yml` a stránku nasadí.
 
-Stačí otevřít soubor `index.html` v prohlížeči, nebo appku nahrát na statický hosting
-(např. GitHub Pages) a sdílet odkaz s firmou.
+Adresa: https://cabadaj327.github.io/udolecka/
 
-> Pozor: data jsou uložená lokálně v prohlížeči daného zařízení. Pokud plánuje směny
-> více lidí z různých počítačů, je potřeba rozpis po dokončení exportovat (CSV/tisk)
-> a sdílet, nebo appku nasadit s reálným úložištěm/backendem.
+## Úpravy
+
+- Texty, ceny a otevírací doba jsou přímo v `index.html`.
+- Fotky v galerii jsou zatím odkazy na obrázky ze stávajícího webu udolecka.cz. Pokud se ten web zruší nebo přestěhuje, je potřeba fotky nahrát do tohoto repozitáře a změnit odkazy.
+- Aplikace pro plánování směn, která tu dříve byla, je zachována jen v historii commitů.

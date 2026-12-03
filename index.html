@@ -611,27 +611,29 @@ section { padding: 96px 2rem; }
   overflow: hidden;
   aspect-ratio: 4/3;
   position: relative;
+  display: block;
 }
 
-.gallery-item.wide {
-  grid-column: span 2;
-  aspect-ratio: 8/3;
-}
-
-.gallery-placeholder {
+.gallery-item img {
   width: 100%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: var(--text-faint);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
 }
 
-.gallery-placeholder svg { opacity: 0.3; }
+.gallery-item:hover img { transform: scale(1.05); }
+
+.gallery-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 24px 12px 10px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: linear-gradient(transparent, rgba(15,12,6,0.85));
+}
 
 .gallery-label {
   font-size: 11px;
@@ -871,7 +873,6 @@ footer {
   .nav-reserve { display: none; }
   .nav-burger { display: block; }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-  .gallery-item.wide { grid-column: span 2; }
   .piva-grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -880,8 +881,7 @@ footer {
   nav { padding: 0 1.25rem; }
   .hero-title { font-size: 36px; }
   .piva-grid { grid-template-columns: 1fr; }
-  .gallery-grid { grid-template-columns: 1fr; }
-  .gallery-item.wide { grid-column: span 1; aspect-ratio: 4/3; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
 }
 </style>
 </head>
@@ -1263,45 +1263,41 @@ footer {
   <div class="container">
     <div class="section-label reveal">Fotografie</div>
     <h2 class="section-title reveal serif">Naše prostory</h2>
-    <p class="reveal" style="color:var(--text-muted);font-size:15px;font-weight:300;max-width:500px;line-height:1.7;margin-top:8px;margin-bottom:0">Letní zahrádka, dětské hřiště, grilovací akce i útulné vnitřní prostory.</p>
+    <p class="reveal" style="color:var(--text-muted);font-size:15px;font-weight:300;max-width:500px;line-height:1.7;margin-top:8px;margin-bottom:0">Letní zahrádka, dětské hřiště a grilovací akce.</p>
 
     <div class="gallery-grid reveal" style="transition-delay:0.1s">
-      <div class="gallery-item wide">
-        <div class="gallery-placeholder">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Zahrádka s posezením</span>
-        </div>
-      </div>
-      <div class="gallery-item">
-        <div class="gallery-placeholder">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Dětské hřiště</span>
-        </div>
-      </div>
-      <div class="gallery-item">
-        <div class="gallery-placeholder">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Vnitřní prostory</span>
-        </div>
-      </div>
-      <div class="gallery-item">
-        <div class="gallery-placeholder">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Grilovací akce</span>
-        </div>
-      </div>
-      <div class="gallery-item">
-        <div class="gallery-placeholder">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Čepování z tanku</span>
-        </div>
-      </div>
-      <div class="gallery-item wide">
-        <div class="gallery-placeholder">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Prémiové rumy — bar</span>
-        </div>
-      </div>
+      <a class="gallery-item" href="https://www.udolecka.cz/cardfiles/card-udolecka/img/f970fce18a69d441b4a3e82d1ce15b2a.jpg" target="_blank" rel="noopener">
+        <img src="https://www.udolecka.cz/cardfiles/card-udolecka/img/thumbs/f970fce18a69d441b4a3e82d1ce15b2a.jpg" alt="Zahrádka s posezením" loading="lazy">
+        <span class="gallery-caption">Zahrádka</span>
+      </a>
+      <a class="gallery-item" href="https://www.udolecka.cz/cardfiles/card-udolecka/img/ac7f6e0d5bfbfc5ca9ff0a9377083c81.jpg" target="_blank" rel="noopener">
+        <img src="https://www.udolecka.cz/cardfiles/card-udolecka/img/thumbs/ac7f6e0d5bfbfc5ca9ff0a9377083c81.jpg" alt="Zastřešená zahrádka s dětským koutkem" loading="lazy">
+        <span class="gallery-caption">Zahrádka</span>
+      </a>
+      <a class="gallery-item" href="https://www.udolecka.cz/cardfiles/card-udolecka/img/c20c97d55672460cbba09f5ff55aaaad.jpg" target="_blank" rel="noopener">
+        <img src="https://www.udolecka.cz/cardfiles/card-udolecka/img/thumbs/c20c97d55672460cbba09f5ff55aaaad.jpg" alt="Čepované pivo na stole na zahrádce" loading="lazy">
+        <span class="gallery-caption">Pivo na zahrádce</span>
+      </a>
+      <a class="gallery-item" href="https://www.udolecka.cz/cardfiles/card-udolecka/img/70fc64e8b732509ba2077c1ce4039f48.jpg" target="_blank" rel="noopener">
+        <img src="https://www.udolecka.cz/cardfiles/card-udolecka/img/thumbs/70fc64e8b732509ba2077c1ce4039f48.jpg" alt="Lezecká stěna pro děti" loading="lazy">
+        <span class="gallery-caption">Pro děti</span>
+      </a>
+      <a class="gallery-item" href="https://www.udolecka.cz/cardfiles/card-udolecka/img/f81297ddf8b3d01c99c65b00a82138b9.jpg" target="_blank" rel="noopener">
+        <img src="https://www.udolecka.cz/cardfiles/card-udolecka/img/thumbs/f81297ddf8b3d01c99c65b00a82138b9.jpg" alt="Dětské hřiště na zahrádce" loading="lazy">
+        <span class="gallery-caption">Pro děti</span>
+      </a>
+      <a class="gallery-item" href="https://www.udolecka.cz/cardfiles/card-udolecka/img/f6e4ef74ecf75d23b56e3a156405ecc4.jpg" target="_blank" rel="noopener">
+        <img src="https://www.udolecka.cz/cardfiles/card-udolecka/img/thumbs/f6e4ef74ecf75d23b56e3a156405ecc4.jpg" alt="Dětský koutek pod stromem" loading="lazy">
+        <span class="gallery-caption">Pro děti</span>
+      </a>
+      <a class="gallery-item" href="https://www.udolecka.cz/cardfiles/card-udolecka/img/5001f92d1799606776b53a3802f3334d.jpg" target="_blank" rel="noopener">
+        <img src="https://www.udolecka.cz/cardfiles/card-udolecka/img/thumbs/5001f92d1799606776b53a3802f3334d.jpg" alt="Burgery s hranolky z grilovací akce" loading="lazy">
+        <span class="gallery-caption">Grilovačka</span>
+      </a>
+      <a class="gallery-item" href="https://www.udolecka.cz/cardfiles/card-udolecka/img/4f1771e347d50f3ca19b89d8ae52bc76.jpg" target="_blank" rel="noopener">
+        <img src="https://www.udolecka.cz/cardfiles/card-udolecka/img/thumbs/4f1771e347d50f3ca19b89d8ae52bc76.jpg" alt="Grilování masa a ryb" loading="lazy">
+        <span class="gallery-caption">Grilovačka</span>
+      </a>
     </div>
 
     <p class="gallery-label reveal" style="transition-delay:0.2s">Více fotek na <a href="https://www.facebook.com/udolecka" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;">Facebooku</a></p>
