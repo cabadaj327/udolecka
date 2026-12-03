@@ -722,6 +722,10 @@ section { padding: 96px 2rem; }
   gap: 12px;
 }
 
+.reserve-box { margin-top:28px; padding:20px; border:0.5px solid var(--border); border-radius:8px; background:var(--gold-pale); }
+.reserve-title { font-size:20px; margin-bottom:6px; }
+.reserve-box p { font-size:14px; color:var(--text-muted); margin-bottom:14px; line-height:1.6; }
+.reserve-box a:not(.btn-gold) { color:var(--gold); }
 .map-links {
   display: flex;
   gap: 10px;
@@ -904,7 +908,7 @@ footer {
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1.17h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
       601 202 333
     </a>
-    <a href="tel:+420601202333" class="nav-reserve">Rezervovat stůl</a>
+    <a href="https://u-dolecka.choiceqr.com/booking" target="_blank" rel="noopener" class="nav-reserve">Rezervovat stůl</a>
     <button class="nav-burger" id="burgerBtn" aria-label="Menu">&#9776;</button>
   </div>
 </nav>
@@ -917,6 +921,7 @@ footer {
   <a href="#napoje" class="mobile-link">Nápojový lístek</a>
   <a href="#galerie" class="mobile-link">Galerie</a>
   <a href="#kontakt" class="mobile-link">Kontakt</a>
+  <a href="https://u-dolecka.choiceqr.com/booking" target="_blank" rel="noopener" class="mobile-link" style="color:var(--gold);">Rezervovat stůl</a>
   <a href="tel:+420601202333" style="font-size:18px;color:var(--gold);margin-top:16px;">601 202 333</a>
 </div>
 
@@ -929,7 +934,7 @@ footer {
     <h1 class="hero-title serif">Legendární pivnice<br><em>od generace ke generaci</em></h1>
     <p class="hero-sub">Nepasterizovaná Plzeň přímo z tanku, výběr přes 30 prémiových rumů a letní zahrádka s dětským hřištěm. Místo, kde se čas zastavil a pivo chutná jak má.</p>
     <div class="hero-cta">
-      <a href="tel:+420601202333" class="btn-gold">
+      <a href="https://u-dolecka.choiceqr.com/booking" target="_blank" rel="noopener" class="btn-gold">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1.17h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
         Rezervovat stůl
       </a>
@@ -1359,6 +1364,12 @@ footer {
             <tr><td>Sobota</td><td>10:00 – 00:00</td></tr>
             <tr><td>Neděle</td><td>10:00 – 22:00</td></tr>
           </table>
+        </div>
+
+        <div class="reserve-box">
+          <div class="reserve-title serif">Rezervace stolu</div>
+          <p>Zarezervujte si stůl online, nebo zavolejte na <a href="tel:+420601202333">601 202 333</a>.</p>
+          <a href="https://u-dolecka.choiceqr.com/booking" target="_blank" rel="noopener" class="btn-gold">Rezervovat online</a>
         </div>
 
         <div class="map-links">
